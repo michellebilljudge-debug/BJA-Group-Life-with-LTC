@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Group Life w/LTC | BJA</title>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --navy:      #1F3864;
+  --navy-mid:  #2a4a80;
+  --gold:      #C8960C;
+  --gold-lt:   #e8b420;
+  --cream:     #FDF8EE;
+  --lgrey:     #F2F4F7;
+  --rule:      #D4AC0D;
+  --body:      #3a3a3a;
+  --white:     #FFFFFF;
+  --red:       #B03A2E;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html  { scroll-behavior: smooth; }
+body  { font-family: 'Open Sans', sans-serif; color: var(--body); background: var(--white); font-size: 16px; line-height: 1.7; }
+a     { color: var(--gold); }
+a:hover { text-decoration: underline; }
+
+.wrap       { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+.section    { padding: 72px 0; }
+.section-sm { padding: 48px 0; }
+
+h1,h2,h3,h4 { font-family: 'Merriweather', Georgia, serif; color: var(--navy); line-height: 1.2; }
+h1  { font-size: clamp(1.9rem, 4.5vw, 3rem); }
+h2  { font-size: clamp(1.45rem, 3vw, 2rem); }
+h3  { font-size: clamp(1.05rem, 2vw, 1.3rem); }
+p   { margin-bottom: 1rem; }
+
+.eyebrow {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+.gold-bar {
+  display: block;
+  width: 52px; height: 3px;
+  background: var(--gold);
+  margin: 14px 0 22px;
+}
+.gold-bar.center { margin-left: auto; margin-right: auto; }
+
+/* NAV */
+.site-nav {
+  background: var(--white);
+  border-bottom: 3px solid var(--gold);
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+.nav-logo { font-family: 'Merriweather', serif; font-size: 1.15rem; font-weight: 900; color: var(--navy); letter-spacing: 0.04em; }
+.nav-logo span { color: var(--gold); }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { font-size: 0.82rem; font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none; }
+.nav-links a:hover { color: var(--gold); }
+.nav-phone { font-size: 0.82rem; font-weight: 700; color: var(--navy); }
+
+/* HERO */
+.hero {
+  background: var(--navy);
+  background-image: linear-gradient(135deg, #1a3060 0%, #243d75 60%, #1a3060 100%);
+  padding: 88px 28px 80px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(200,150,12,0.03) 40px, rgba(200,150,12,0.03) 41px);
+  pointer-events: none;
+}
+.hero-inner { max-width: 1080px; margin: 0 auto; position: relative; z-index: 1; }
+.hero h1   { color: var(--white); max-width: 720px; }
+.hero .sub { color: rgba(255,255,255,0.8); font-size: 1.05rem; max-width: 600px; margin-top: 16px; line-height: 1.8; }
+.hero .gold-bar { margin-top: 18px; margin-bottom: 24px; }
+.pill-row  { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.pill {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(200,150,12,0.55);
+  color: rgba(255,255,255,0.9);
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em;
+  padding: 6px 16px; border-radius: 100px;
+}
+
+/* STAT STRIP */
+.stat-strip { background: var(--navy); padding: 44px 0; border-top: 1px solid rgba(200,150,12,0.25); }
+.stat-grid  { display: grid; grid-template-columns: repeat(4, 1fr); }
+.stat-item  { text-align: center; padding: 20px 16px; border-right: 1px solid rgba(255,255,255,0.1); }
+.stat-item:last-child { border-right: none; }
+.stat-num   { font-family: 'Merriweather', serif; font-size: 2.2rem; font-weight: 900; color: var(--gold); line-height: 1; }
+.stat-lbl   { color: rgba(255,255,255,0.68); font-size: 0.75rem; margin-top: 8px; line-height: 1.5; }
+
+/* TWO COL */
+.two-col    { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+.two-col-c  { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+
+/* CHECK LIST */
+.check-list { list-style: none; }
+.check-list li { display: flex; align-items: flex-start; gap: 11px; font-size: 0.93rem; line-height: 1.65; margin-bottom: 13px; }
+.check-list li::before { content: '✓'; color: var(--gold); font-weight: 700; font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+
+/* DARK BAND */
+.dark-band { background: var(--navy); padding: 64px 0; }
+.dark-band h2,.dark-band h3 { color: var(--white); }
+.dark-band .eyebrow { color: var(--gold-lt); }
+.dark-band p { color: rgba(255,255,255,0.82); }
+.dark-band .check-list li { color: rgba(255,255,255,0.88); }
+
+/* GREY / CREAM */
+.grey-band  { background: var(--lgrey); }
+.cream-band { background: var(--cream); }
+
+/* DATA TABLE */
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table thead th { background: var(--navy); color: var(--white); font-size: 0.73rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 11px 14px; text-align: left; }
+.data-table thead th.c { text-align: center; }
+.data-table tbody td { padding: 10px 14px; font-size: 0.86rem; border-bottom: 1px solid #e0e0e0; }
+.data-table tbody td.c { text-align: center; }
+.data-table tbody td.red { font-weight: 700; color: var(--red); text-align: center; }
+.data-table tbody tr:nth-child(even) { background: var(--lgrey); }
+
+/* CARDS */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; margin-top: 32px; }
+.card { background: var(--white); border: 1px solid #e0e0e0; border-top: 4px solid var(--gold); border-radius: 6px; padding: 26px 20px; }
+.card h3 { font-size: 1rem; margin-bottom: 8px; }
+.card p  { font-size: 0.82rem; color: #666; line-height: 1.6; margin: 0; }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   FLOWCHART
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.flow { max-width: 860px; margin: 40px auto 0; display: flex; flex-direction: column; align-items: center; gap: 0; }
+
+/* box */
+.fb {
+  width: 100%;
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  padding: 28px 32px;
+  text-align: center;
+}
+.fb.dark  { background: var(--navy); }
+.fb.light { background: var(--white); }
+.fb.cream { background: var(--cream); }
+
+.fb-eye  { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+.fb-ttl  { font-family: 'Merriweather', serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
+.fb.dark  .fb-ttl { color: var(--white); }
+.fb.light .fb-ttl { color: var(--navy); }
+.fb.cream .fb-ttl { color: var(--navy); }
+
+.fb-val  { font-family: 'Merriweather', serif; font-size: 2rem; font-weight: 900; color: var(--red); margin: 8px 0; }
+.fb-body { font-size: 0.88rem; line-height: 1.65; }
+.fb.dark  .fb-body { color: rgba(255,255,255,0.78); }
+.fb.light .fb-body { color: #444; }
+.fb.cream .fb-body { color: #555; }
+
+.fb-note { font-size: 0.72rem; font-style: italic; margin-top: 10px; }
+.fb.dark  .fb-note { color: rgba(255,255,255,0.42); }
+.fb.light .fb-note,.fb.cream .fb-note { color: #999; }
+
+.fb-tag {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--white);
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 100px; margin-bottom: 10px;
+}
+
+/* arrow */
+.f-arrow { font-size: 2.4rem; color: var(--red); line-height: 1; padding: 4px 0; text-align: center; }
+
+/* split row */
+.f-split { width: 100%; display: grid; grid-template-columns: 1fr 48px 1fr; align-items: center; gap: 0; }
+.f-split-arr { font-size: 2rem; color: var(--red); text-align: center; }
+
+/* two blocks side by side */
+.f-two { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+/* rate mini-table inside flowchart */
+.rate-tbl { width: 100%; border-collapse: collapse; margin: 12px 0 8px; }
+.rate-tbl th { background: var(--navy); color: var(--gold); font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; padding: 7px 10px; }
+.rate-tbl td { font-size: 0.82rem; padding: 7px 10px; border-bottom: 1px solid #ddd; text-align: center; }
+.rate-tbl td:first-child { font-weight: 700; color: var(--red); text-align: left; }
+.rate-tbl tr:nth-child(odd) td { background: var(--lgrey); }
+
+/* summary bar */
+.f-summary {
+  width: 100%;
+  background: var(--navy);
+  border: 3px solid var(--gold);
+  border-radius: 12px;
+  padding: 32px;
+  text-align: center;
+}
+.f-sum-ttl { font-family: 'Merriweather', serif; font-size: 1.1rem; color: var(--gold); margin-bottom: 20px; }
+.f-sum-row { display: flex; justify-content: center; align-items: center; gap: 28px; flex-wrap: wrap; }
+.f-sum-item { text-align: center; }
+.f-sum-lbl  { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.55); }
+.f-sum-val  { font-family: 'Merriweather', serif; font-size: 1.8rem; font-weight: 900; color: var(--white); }
+.f-sum-plus { font-size: 2rem; color: var(--gold); font-weight: 300; }
+.f-sum-note { font-size: 0.7rem; color: rgba(255,255,255,0.38); margin-top: 14px; font-style: italic; }
+
+/* CTA */
+.cta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.cta-box { background: rgba(255,255,255,0.07); border: 1px solid rgba(200,150,12,0.35); border-radius: 10px; padding: 40px 36px; text-align: center; }
+.cta-box h3 { color: var(--gold-lt); font-size: 1.2rem; margin-bottom: 14px; }
+.cta-box p  { color: rgba(255,255,255,0.78); font-size: 0.92rem; line-height: 1.75; }
+.cta-phone  { display: block; font-family: 'Merriweather', serif; font-size: 1.9rem; font-weight: 900; color: var(--white); margin-top: 20px; }
+.cta-email  { display: block; color: var(--gold-lt); font-size: 0.84rem; margin-top: 6px; }
+.btn {
+  display: inline-block; background: var(--gold); color: var(--white);
+  font-family: 'Open Sans', sans-serif; font-weight: 700; font-size: 0.82rem;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  padding: 14px 32px; border-radius: 3px; margin-top: 22px;
+  transition: background 0.18s; text-decoration: none;
+}
+.btn:hover { background: #a57a08; text-decoration: none; color: var(--white); }
+
+/* FOOTER */
+.site-footer { background: var(--navy); border-top: 3px solid var(--gold); padding: 40px 28px; text-align: center; }
+.site-footer p { color: rgba(255,255,255,0.4); font-size: 0.68rem; line-height: 1.7; max-width: 900px; margin: 0 auto; }
+
+/* RESPONSIVE */
+@media (max-width: 760px) {
+  .two-col,.two-col-c,.cta-grid,.f-split,.f-two { grid-template-columns: 1fr; gap: 24px; }
+  .f-split-arr { transform: rotate(90deg); }
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+  .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .nav-links { display: none; }
+  .f-sum-row { flex-direction: column; gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="site-nav">
+  <div class="nav-logo">BJA <span>Benefits</span></div>
+  <ul class="nav-links">
+    <li><a href="/about-1">Healthcare Coop</a></li>
+    <li><a href="/websurance-metlife-trust">Websurance MetLife Trust</a></li>
+    <li><a href="/home">Group Life w/LTC</a></li>
+    <li><a href="/contact-us">Contact Us</a></li>
+  </ul>
+  <div class="nav-phone">1-800-606-1071</div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">Group Life with Long-Term Care</span>
+    <h1>One Policy.<br>Two Powerful Benefits.</h1>
+    <div class="gold-bar"></div>
+    <p class="sub">Life insurance that protects your family when you die — and pays for long-term care while you're living. Guaranteed issue. Level premiums. Portable for life.</p>
+    <div class="pill-row">
+      <span class="pill">Guaranteed Issue</span>
+      <span class="pill">Level Premiums</span>
+      <span class="pill">Portable Coverage</span>
+      <span class="pill">Spouses &amp; Dependents Eligible</span>
+      <span class="pill">No Medical Exam</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ STAT STRIP ═══ -->
+<div class="stat-strip">
+  <div class="wrap">
+    <div class="stat-grid">
+      <div class="stat-item">
+        <div class="stat-num">7 in 10</div>
+        <div class="stat-lbl">people turning 65 will need<br>some form of long-term care</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">$127,750</div>
+        <div class="stat-lbl">median annual cost of a<br>private nursing home room (2024)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">58%</div>
+        <div class="stat-lbl">of Americans mistakenly believe<br>Medicare covers long-term care</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">+39%</div>
+        <div class="stat-lbl">rise in home care costs<br>since 2021</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PROBLEM ═══ -->
+<section class="section">
+  <div class="wrap">
+    <div class="two-col">
+      <div>
+        <span class="eyebrow">The Problem</span>
+        <h2>The Cost of Care Is Rising Faster Than Anyone Is Preparing For</h2>
+        <div class="gold-bar"></div>
+        <p>Every day until 2030, 10,000 Baby Boomers turn 65. The population is aging faster than ever — and living longer. Yet most Americans have no financial plan for the care they're almost certain to need.</p>
+        <p>Since 2021, home care costs alone have risen 39%. Nursing home costs are up 25%. Medicare covers almost none of it. Most people don't realize that until it's too late to prepare.</p>
+        <ul class="check-list" style="margin-top:8px;">
+          <li>1 in 5 adults turning 65 will face more than $200,000 in lifetime long-term care costs.</li>
+          <li>A 65-year-old needs ~$135,000 set aside today for high-intensity care. A 35-year-old needs only ~$38,000. Starting early is the difference.</li>
+          <li>Nearly half of applicants ages 70–79 are denied standalone LTC insurance due to health issues. Group guaranteed-issue removes that barrier entirely.</li>
+        </ul>
+      </div>
+      <div>
+        <span class="eyebrow">2025 Cost of Care</span>
+        <h2>What Care Actually Costs</h2>
+        <div class="gold-bar"></div>
+        <table class="data-table">
+          <thead><tr><th>Type of Care</th><th class="c">Annual Median</th></tr></thead>
+          <tbody>
+            <tr><td>In-Home Care (30 hrs/wk)</td><td class="red">~$51,480</td></tr>
+            <tr><td>Assisted Living Facility</td><td class="red">~$64,200</td></tr>
+            <tr><td>Nursing Home (Semi-Private)</td><td class="red">~$111,325</td></tr>
+            <tr><td>Nursing Home (Private Room)</td><td class="red">~$127,750</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:0.72rem;color:#888;font-style:italic;margin-top:8px;">Source: CareScout Cost of Care Survey, 2025. Use the <a href="https://www.carescout.com/cost-of-care" target="_blank">CareScout tool</a> to calculate costs in your area.</p>
+
+        <div style="background:var(--cream);border-left:4px solid var(--gold);padding:24px 28px;border-radius:0 8px 8px 0;margin-top:28px;">
+          <h3 style="margin-bottom:8px;">The Solution</h3>
+          <p style="margin:0;font-size:0.92rem;">A group life policy with a long-term care rider protects an employee's family whether they die or need care — with level premiums, guaranteed issue, and coverage that follows them when they leave.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FLOWCHART ═══ -->
+<section class="section grey-band">
+  <div class="wrap">
+    <h2 style="text-align:center;">How the Policy Works</h2>
+    <p style="text-align:center;color:#666;font-size:0.92rem;font-style:italic;margin-top:8px;">A $100,000 policy example — at the 6% monthly distribution rate</p>
+    <div class="gold-bar center"></div>
+
+    <div class="flow">
+
+      <!-- BOX 1 -->
+      <div class="fb dark">
+        <div class="fb-eye">Step 1</div>
+        <div class="fb-ttl">You Purchase a Group Life Policy</div>
+        <div class="fb-val">$100,000</div>
+        <p class="fb-body">Life insurance with a Long-Term Care rider. Level premiums guaranteed not to increase. Spouses and dependent children eligible. No medical exam required.</p>
+      </div>
+
+      <div class="f-arrow">▼</div>
+
+      <!-- SPLIT: PATH A / PATH B -->
+      <div class="f-split">
+        <div class="fb light">
+          <div class="fb-tag">Path A</div>
+          <div class="fb-ttl">If Death Occurs</div>
+          <div class="fb-val">$100,000</div>
+          <p class="fb-body">Beneficiaries receive 100% of the life insurance death benefit. No waiting period. No care claim required.</p>
+        </div>
+        <div class="f-split-arr">▶</div>
+        <div class="fb cream">
+          <div class="fb-tag">Path B</div>
+          <div class="fb-ttl">If Long-Term Care Is Needed</div>
+          <p class="fb-body" style="margin-bottom:10px;"><strong>Benefit triggers:</strong> Inability to perform 2 of 6 Activities of Daily Living (ADLs) — bathing, dressing, eating, transferring, toileting, continence — or a qualifying cognitive impairment.</p>
+          <p class="fb-body" style="color:var(--red);font-weight:600;margin-bottom:4px;">▸ Must own policy 30 days before filing a claim</p>
+          <p class="fb-body" style="color:var(--red);font-weight:600;margin-bottom:10px;">▸ 90-day elimination period once physician certifies chronic illness</p>
+          <p class="fb-body" style="font-weight:700;color:var(--navy);">Premiums are waived during the claim.</p>
+        </div>
+      </div>
+
+      <!-- Arrow only under right side -->
+      <div style="width:100%;display:grid;grid-template-columns:1fr 48px 1fr;">
+        <div></div><div></div>
+        <div class="f-arrow">▼</div>
+      </div>
+
+      <!-- BLOCK 1 + BLOCK 2 -->
+      <div class="f-two">
+        <div class="fb cream">
+          <div class="fb-tag">Block 1</div>
+          <div class="fb-ttl">Monthly LTC Payments Begin</div>
+          <p class="fb-body" style="margin-bottom:8px;">4% to 6% of your policy amount paid monthly.</p>
+          <table class="rate-tbl">
+            <thead><tr><th>Rate</th><th>Monthly</th><th>Duration</th></tr></thead>
+            <tbody>
+              <tr><td>6%</td><td>$6,000/mo</td><td>~16½ months</td></tr>
+              <tr><td>4%</td><td>$4,000/mo</td><td>25 months</td></tr>
+            </tbody>
+          </table>
+          <p class="fb-body" style="margin-top:10px;">Any setting: Nursing Home · Assisted Living · Home Health Care · Adult Day Care</p>
+        </div>
+        <div class="fb cream">
+          <div class="fb-tag">Block 2 — Extension of Benefits Rider</div>
+          <div class="fb-ttl">Still Need Care? A Second $100,000 Activates.</div>
+          <p class="fb-body" style="margin-bottom:8px;">When Block 1 is exhausted, a second pool of funds activates automatically.</p>
+          <table class="rate-tbl">
+            <thead><tr><th>Rate</th><th>Monthly</th><th>Duration</th></tr></thead>
+            <tbody>
+              <tr><td>6%</td><td>$6,000/mo</td><td>~16½ months</td></tr>
+              <tr><td>4%</td><td>$4,000/mo</td><td>25 months</td></tr>
+            </tbody>
+          </table>
+          <p class="fb-body" style="margin-top:10px;font-weight:700;color:var(--red);">Total LTC at 6%: $200,000 over ~33 months<br>Total LTC at 4%: $200,000 over 50 months</p>
+        </div>
+      </div>
+
+      <div class="f-arrow">▼</div>
+
+      <!-- RESTORATION -->
+      <div class="fb dark">
+        <div class="fb-eye">Death Benefit Restoration Rider</div>
+        <div class="fb-ttl">Regardless of How Many LTC Payments Were Made — Beneficiaries Still Receive a Death Benefit</div>
+        <p class="fb-body" style="margin:10px 0 16px;">The restoration rider pays a percentage of the original face amount to beneficiaries, even after long-term care payments have been made during the claim.</p>
+        <div class="fb-val">$100,000 to beneficiaries*</div>
+        <p class="fb-note">*Example shown at 100% restoration. Actual percentage varies by carrier and plan design (25%, 33%, 50%, or 100%). Per policy specifications.</p>
+      </div>
+
+      <div class="f-arrow">▼</div>
+
+      <!-- SUMMARY -->
+      <div class="f-summary">
+        <div class="f-sum-ttl">What a $100,000 Policy Can Deliver — At 6%</div>
+        <div class="f-sum-row">
+          <div class="f-sum-item">
+            <div class="f-sum-lbl">LTC Benefits</div>
+            <div class="f-sum-val">$200,000</div>
+          </div>
+          <div class="f-sum-plus">+</div>
+          <div class="f-sum-item">
+            <div class="f-sum-lbl">Death Benefit*</div>
+            <div class="f-sum-val">$100,000</div>
+          </div>
+          <div class="f-sum-plus">=</div>
+          <div class="f-sum-item">
+            <div class="f-sum-lbl">Total Potential Value</div>
+            <div class="f-sum-val" style="color:var(--gold);">$300,000</div>
+          </div>
+        </div>
+        <p class="f-sum-note">*Per Death Benefit Restoration Rider. Percentage varies by carrier and plan design. One policy. Two benefits. Family protected either way.</p>
+      </div>
+
+    </div><!-- /flow -->
+  </div>
+</section>
+
+<!-- ═══ POLICY DETAILS ═══ -->
+<section class="section">
+  <div class="wrap">
+    <div class="two-col">
+      <div>
+        <span class="eyebrow">Policy Details</span>
+        <h2>Who Can Be Covered</h2>
+        <div class="gold-bar"></div>
+        <ul class="check-list">
+          <li>Employees, spouses, children and grandchildren.</li>
+          <li>Coverage is portable — employees keep it at retirement or separation.</li>
+          <li>Premiums stay level — no renewal increases unlike standalone LTC insurance.</li>
+          <li>LTC payments are made directly to the policyholder — spend them on any care setting.</li>
+          <li>Terminal illness rider: accelerates up to 50%–75% of death benefit or $100,000 (whichever is less) upon diagnosis with 12-month prognosis.</li>
+        </ul>
+      </div>
+      <div>
+        <span class="eyebrow">The Carriers</span>
+        <h2>Backed by National Leaders</h2>
+        <div class="gold-bar"></div>
+        <p>We work with a select group of nationally recognized carriers who lead the group life-with-LTC marketplace. Each brings its own underwriting approach, issue limits, and rider structure.</p>
+        <div class="cards" style="margin-top:20px;grid-template-columns:1fr 1fr;">
+          <div class="card"><h3>Transamerica</h3><p>Group life with accelerated LTC benefits and flexible rider structures.</p></div>
+          <div class="card"><h3>Trustmark</h3><p>Voluntary universal life with LTC acceleration. Portable at separation.</p></div>
+          <div class="card"><h3>The Standard</h3><p>American Heritage Life Insurance Company. New Permanent Life + LTC rider effective January 2026.</p></div>
+          <div class="card"><h3>Chubb</h3><p>LifeTime Benefit Term and Chubb Guaranteed Life with LTC (Oct. 2025). Underwritten by Combined Insurance Company of America.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="section dark-band">
+  <div class="wrap">
+    <div class="cta-grid">
+      <div>
+        <span class="eyebrow" style="color:var(--gold-lt);">Our Enrollment Team</span>
+        <h2>Specialists in Long-Term Care Planning</h2>
+        <div class="gold-bar"></div>
+        <p>Our enrollment team specializes in long-term care planning — not just product placement. We work directly with employees to help them understand the benefit, choose the right plan design, and enroll with confidence.</p>
+        <ul class="check-list" style="margin-top:16px;">
+          <li>Dedicated LTC planning specialists guiding every enrollment</li>
+          <li>Group enrollment campaigns designed for your workforce and schedule</li>
+          <li>Education-first approach — employees understand exactly what they're buying</li>
+          <li>Guaranteed-issue enrollment — no one turned away for health reasons</li>
+        </ul>
+      </div>
+      <div class="cta-box">
+        <h3>Ready to Bring This to Your Group?</h3>
+        <p>Whether you represent an association, an employer group, or a multi-unit franchise operation, we can design a program and enrollment strategy built around your structure.</p>
+        <span class="cta-phone">1-800-606-1071</span>
+        <a href="mailto:contact@bja-benefits.com" class="cta-email">contact@bja-benefits.com</a>
+        <br>
+        <a href="https://appt.link/bja-appointment" class="btn">Schedule an Appointment</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <p>This is only a summary of the features, benefits, and highlights of the policy. You must refer to your certificate of coverage and booklet for the complete list of benefits, exclusions, and coverage features of your policy. Cost of care statistics: CareScout Cost of Care Survey, 2025; AARP Long-Term Care Affordability Report, 2026; Milliman Long-Term Care Index, 2025. LTC need statistics: U.S. Dept. of Health &amp; Human Services; Administration for Community Living, 2025. Premium stability, guaranteed-issue limits, restoration percentages, and monthly benefit rates vary by carrier, plan design, group size, and state. Confirm current figures with your representative before enrollment. &nbsp;|&nbsp; bja-benefits.com &nbsp;|&nbsp; 1-800-606-1071 &nbsp;|&nbsp; contact@bja-benefits.com</p>
+</footer>
+
+</body>
+</html>
